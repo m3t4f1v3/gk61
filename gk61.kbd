@@ -1,0 +1,35 @@
+(defcfg
+	input  (device-file "/dev/input/by-id/usb-RY_Micro_Geeky_GK61_Gaming_Keyboard_RYMicro-event-kbd")
+	output (uinput-sink "gk61-kmonad")
+	fallthrough true
+)
+
+(defsrc
+	f1  f2  f3  f4  f5  f6  f7  f8  f9  f10 f11 f12
+	kp1 kp2 kp3 kp4 kp5 kp6
+)
+
+(defalias
+	f1h  (around (layer-toggle fn) f1)
+	f2h  (around (layer-toggle fn) f2)
+	f3h  (around (layer-toggle fn) f3)
+	f4h  (around (layer-toggle fn) f4)
+	f5h  (around (layer-toggle fn) f5)
+	f6h  (around (layer-toggle fn) f6)
+	f7h  (around (layer-toggle fn) f7)
+	f8h  (around (layer-toggle fn) f8)
+	f9h  (around (layer-toggle fn) f9)
+	f10h (around (layer-toggle fn) f10)
+	f11h (around (layer-toggle fn) f11)
+	f12h (around (layer-toggle fn) f12)
+)
+
+(deflayer base
+	@f1h  @f2h  @f3h  @f4h  @f5h  @f6h  @f7h  @f8h  @f9h  @f10h @f11h @f12h
+	pp    stop  prev  next  mute  vold
+)
+
+(deflayer fn
+	@f1h  @f2h  @f3h  @f4h  @f5h  @f6h  @f7h  @f8h  @f9h  @f10h @f11h @f12h
+	z     x     c     v     b     k
+)
